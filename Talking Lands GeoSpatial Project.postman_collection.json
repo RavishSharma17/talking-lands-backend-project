@@ -1,0 +1,210 @@
+{
+	"info": {
+		"_postman_id": "f69b3245-5d7c-4b36-99e4-76bd0be89270",
+		"name": "Talking Lands GeoSpatial Project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "47963404"
+	},
+	"item": [
+		{
+			"name": "Health check",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": "http://localhost:4000/health"
+			},
+			"response": []
+		},
+		{
+			"name": "Create point",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Sample Cafe\",\n    \"properties\": {\"category\":\"cafe\"},\n    \"location\": {\"type\":\"Point\",\"coordinates\":[77.5946,12.9716]}\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:4000/api/points"
+			},
+			"response": []
+		},
+		{
+			"name": "Find Points By longitude and latitude",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4000/api/points/near?lng=77.6&lat=12.97&maxDistance=3000&limit=20&page=1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"points",
+						"near"
+					],
+					"query": [
+						{
+							"key": "lng",
+							"value": "77.6"
+						},
+						{
+							"key": "lat",
+							"value": "12.97"
+						},
+						{
+							"key": "maxDistance",
+							"value": "3000"
+						},
+						{
+							"key": "limit",
+							"value": "20"
+						},
+						{
+							"key": "page",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create a polygon",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Test Zone\",\n    \"properties\": {\"z\":\"A\"},\n    \"geometry\": {\n      \"type\": \"Polygon\",\n      \"coordinates\": [[[77.58,12.96],[77.62,12.96],[77.62,12.99],[77.58,12.99],[77.58,12.96]]]\n    }\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:4000/api/polygons"
+			},
+			"response": []
+		},
+		{
+			"name": "Find Encompassing Polygon",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:4000/api/polygons/contains-point?lng=77.60&lat=12.975",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"polygons",
+						"contains-point"
+					],
+					"query": [
+						{
+							"key": "lng",
+							"value": "77.60"
+						},
+						{
+							"key": "lat",
+							"value": "12.975"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Point",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PATCH",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"name\":\"Updated Cafe\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:4000/api/points/:id",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "4000",
+					"path": [
+						"api",
+						"points",
+						":id"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "68bc534e15268fe034342f3b"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find Points within Polygon",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": "http://localhost:4000/api/points/within-polygon/68bc61cd15268fe034342f3e"
+			},
+			"response": []
+		}
+	]
+}
